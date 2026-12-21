@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HHN Daily Recap — ILIAS Study Guides &amp; Course History</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%233b5bdb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='white'%3EDR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">DR</div>
+        <div>
+          <h1 class="brand-title">HHN Daily Recap</h1>
+          <p class="brand-sub">Hochschule Heilbronn · ILIAS Course Updates &amp; Condensed Study Guides · Daily 18:00</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Recap views">
+        <button class="nav-btn active" data-tab="today" role="tab" aria-selected="true">
+          <span class="nav-ico" aria-hidden="true">⚡</span> Latest Recap
+        </button>
+        <button class="nav-btn" data-tab="guides" role="tab" aria-selected="false">
+          <span class="nav-ico" aria-hidden="true">📘</span> Study Guides
+        </button>
+        <button class="nav-btn" data-tab="history" role="tab" aria-selected="false">
+          <span class="nav-ico" aria-hidden="true">🗓</span> History
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="icon-btn text-btn" href="../" title="Back to gudwidfud.github.io" aria-label="Back to portfolio">← Portfolio</a>
+        <div class="status-pill" id="lastUpdatedPill" title="Last successful automation run">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="lastUpdatedText">Awaiting baseline</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle color theme">🌙</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Stats strip -->
+      <section class="stats-strip" id="statsStrip" aria-label="Overview metrics"></section>
+
+      <!-- VIEW 1: LATEST RECAP -->
+      <section id="view-today" class="view active" role="tabpanel">
+        <div id="todayContent"></div>
+      </section>
+
+      <!-- VIEW 2: CONDENSED STUDY GUIDES -->
+      <section id="view-guides" class="view" role="tabpanel">
+        <div class="toolbar">
+          <div class="subject-pills" id="guideSubjectPills" role="group" aria-label="Filter by subject"></div>
+          <div class="search-wrap">
+            <input type="search" id="guideSearch" placeholder="Search concepts, formulas, topics..." aria-label="Search study guides" />
+          </div>
+        </div>
+        <div id="guidesContent"></div>
+      </section>
+
+      <!-- VIEW 3: HISTORY TIMELINE -->
+      <section id="view-history" class="view" role="tabpanel">
+        <div class="toolbar">
+          <div class="filter-group">
+            <label for="historySubjectFilter">Subject</label>
+            <select id="historySubjectFilter">
+              <option value="all">All Subjects</option>
+            </select>
+          </div>
+          <div class="search-wrap">
+            <input type="search" id="historySearch" placeholder="Search past updates by date or keyword..." aria-label="Search recap history" />
+          </div>
+        </div>
+        <div id="historyContent"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Courses only · Private email summaries are stored locally outside this repository.</span>
+      <span id="footerSchedule">Schedule: Daily at 18:00 Europe/Berlin</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
