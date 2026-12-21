@@ -1,0 +1,59 @@
+import { Github, Terminal } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { id: 'suite', label: '01 / Suite' },
+  { id: 'systems', label: '02 / Systems' },
+  { id: 'lab', label: '03 / Batman Lab' },
+  { id: 'pipeline', label: '04 / Pipeline' },
+  { id: 'focus', label: '05 / Focus' },
+];
+
+export function Navbar() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-[#1B2634] bg-[#06090D]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#top" className="group flex items-center gap-2.5">
+          <span className="flex h-7 w-7 items-center justify-center rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 transition-colors group-hover:border-emerald-400">
+            <Terminal className="h-3.5 w-3.5" />
+          </span>
+          <div className="flex items-baseline gap-2">
+            <span className="font-mono text-sm font-semibold tracking-tight text-slate-100">
+              gudwidfud
+            </span>
+            <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">
+              // quant.research
+            </span>
+          </div>
+        </a>
+
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="font-mono text-xs text-slate-400 transition-colors hover:text-emerald-400"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <span className="hidden items-center gap-1.5 rounded border border-[#1B2634] bg-[#0B1117] px-2.5 py-1 font-mono text-[11px] text-slate-400 lg:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            HEILBRONN // DE
+          </span>
+          <a
+            href="https://github.com/gudwidfud"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded border border-[#243244] bg-[#0D151E] px-3 py-1.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-300"
+          >
+            <Github className="h-3.5 w-3.5" />
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
