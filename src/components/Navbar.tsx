@@ -1,8 +1,8 @@
-import { Github, Terminal } from 'lucide-react';
+import { BookOpen, Github, Terminal } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'suite', label: '01 / Suite' },
-  { id: 'systems', label: '02 / Systems' },
+  { id: 'systems', label: '02 / Projects' },
   { id: 'lab', label: '03 / Batman Lab' },
   { id: 'pipeline', label: '04 / Pipeline' },
   { id: 'focus', label: '05 / Focus' },
@@ -38,11 +38,19 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <span className="hidden items-center gap-1.5 rounded border border-[#1B2634] bg-[#0B1117] px-2.5 py-1 font-mono text-[11px] text-slate-400 lg:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             HEILBRONN // DE
           </span>
+          <a
+            href="/logistics-flashcards/"
+            className="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-500/20"
+            title="Open Logistics Systems Flashcards App"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>Flashcards</span>
+          </a>
           <a
             href="https://github.com/gudwidfud"
             target="_blank"
@@ -50,7 +58,7 @@ export function Navbar() {
             className="inline-flex items-center gap-1.5 rounded border border-[#243244] bg-[#0D151E] px-3 py-1.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-300"
           >
             <Github className="h-3.5 w-3.5" />
-            <span>GitHub</span>
+            <span className="hidden sm:inline">GitHub</span>
           </a>
         </div>
       </div>

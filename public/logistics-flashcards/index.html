@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logistics Systems — Exam-Cross-Referenced Flashcards</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b5bdb'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white'%3ELS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">LS</div>
+        <div>
+          <h1 class="brand-title">Logistics Systems</h1>
+          <p class="brand-sub">G1 (382001/382501) · 5 Chapters × 12 Past Exams (2018–2026) · 100% English</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Study views">
+        <button class="nav-btn active" data-tab="study" role="tab" aria-selected="true">
+          <span class="nav-ico">🗂</span> Flashcards
+        </button>
+        <button class="nav-btn" data-tab="practice" role="tab" aria-selected="false">
+          <span class="nav-ico">✏️</span> Practice Calc
+        </button>
+        <button class="nav-btn" data-tab="browse" role="tab" aria-selected="false">
+          <span class="nav-ico">🔎</span> Browse All
+        </button>
+        <button class="nav-btn" data-tab="matrix" role="tab" aria-selected="false">
+          <span class="nav-ico">📊</span> Exam Cross-Ref
+        </button>
+        <button class="nav-btn" data-tab="formulas" role="tab" aria-selected="false">
+          <span class="nav-ico">🧮</span> Formula Sheet
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="icon-btn" href="../" title="Back to gudwidfud.github.io" aria-label="Back to portfolio" style="text-decoration:none;font-size:0.78rem;padding:0 0.65rem;width:auto;font-weight:600;white-space:nowrap;">← Portfolio</a>
+        <div class="mastery-pill" id="globalMasteryPill" title="Cards rated Good or Easy">
+          <span class="mastery-dot"></span>
+          <span id="globalMasteryText">0 / 96 Mastered</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle color theme">🌙</button>
+        <button class="icon-btn" id="settingsBtn" title="Progress Backup & Reset" aria-label="Progress settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Active Filter Banner (shown when launched from Exam Matrix) -->
+    <div class="context-banner hidden" id="contextBanner">
+      <span id="contextBannerText"></span>
+      <button class="btn-link" id="clearContextBtn">Reset filters</button>
+    </div>
+
+    <!-- Main Views -->
+    <main class="main-content">
+
+      <!-- ==================== VIEW 1: FLASHCARDS ==================== -->
+      <section id="view-study" class="view active">
+        <!-- Chapter Pills -->
+        <div class="chapter-strip" id="chapterStrip"></div>
+
+        <!-- Compact Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filterPriority">Priority</label>
+            <select id="filterPriority">
+              <option value="all">All Cards</option>
+              <option value="high">🔥 Must-Know (High-Frequency)</option>
+              <option value="tested">⚡ Exam-Tested (All Past Exams)</option>
+              <option value="recent">🆕 Recent Exams (2023–2026)</option>
+              <option value="core">📘 Core Lecture Only</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterType">Type</label>
+            <select id="filterType">
+              <option value="all">All Types</option>
+              <option value="concept">Concept &amp; Process</option>
+              <option value="formula">Formula &amp; Worked Exam</option>
+              <option value="table">Comparison Table</option>
+              <option value="diagram">Diagram &amp; Sketch</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterExam">Past Exam</label>
+            <select id="filterExam">
+              <option value="all">All 12 Semesters</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus">
+              <option value="all">All Statuses</option>
+              <option value="unmastered">Needs Practice (New/Learning)</option>
+              <option value="due">Due for Review</option>
+              <option value="bookmarked">★ Bookmarked</option>
+              <option value="mastered">✓ Mastered</option>
+            </select>
+          </div>
+          <div class="filter-group search-group">
+            <label for="studySearch">Quick Search</label>
+            <input type="search" id="studySearch" placeholder="e.g. turntable, RFID, AS/RM, Euro pallet..." />
+          </div>
+          <div class="filter-actions">
+            <button class="btn-secondary" id="shuffleBtn" title="Shuffle current deck (S)">🔀 Shuffle</button>
+          </div>
+        </div>
+
+        <!-- Study Stage -->
+        <div class="study-stage" id="studyStage">
+          <div class="deck-status-row">
+            <div class="deck-counter" id="deckCounter">Card 1 of 96</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="deckProgressFill"></div>
+            </div>
+            <div class="deck-mini-stats" id="deckMiniStats"></div>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div class="card-viewport" id="cardViewport">
+            <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard (Spacebar)">
+              <!-- Front Face -->
+              <div class="card-face card-front">
+                <div class="card-meta-top">
+                  <div class="card-badges" id="frontBadges"></div>
+                  <button class="bookmark-btn" id="bookmarkBtn" title="Bookmark card (B)" aria-label="Bookmark card">☆</button>
+                </div>
+                <div class="card-question-wrap">
+                  <div class="card-eyebrow" id="frontSource"></div>
+                  <h2 class="card-question" id="frontQuestion"></h2>
+                  <div class="card-exam-tags" id="frontExamTags"></div>
+                </div>
+                <div class="card-footer-hint">
+                  <span>Click card or press <kbd>Space</kbd> to reveal answer</span>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="card-face card-back">
+                <div class="card-meta-top">
+                  <div class="card-badges" id="backBadges"></div>
+                  <button class="btn-link flip-back-btn" id="flipBackBtn" type="button">↩ Show Question</button>
+                </div>
+                <div class="card-answer-scroll">
+                  <div class="card-mini-q" id="backMiniQuestion"></div>
+                  <div class="card-diagram" id="backDiagram"></div>
+                  <div class="card-answer" id="backAnswer"></div>
+                  <div class="card-tip hidden" id="backTip"></div>
+                  <div class="card-crossref" id="backCrossRef"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-ico">🎉</div>
+            <h3>No cards match these filters</h3>
+            <p>Try widening your filters or resetting your status filter to review mastered cards.</p>
+            <button class="btn-primary" id="emptyResetBtn">Show All 96 Cards</button>
+          </div>
+
+          <!-- Controls Row -->
+          <div class="study-controls" id="studyControls">
+            <div class="nav-controls">
+              <button class="btn-secondary" id="prevBtn" title="Previous card (←)">← Prev</button>
+              <button class="btn-primary" id="flipBtn" title="Flip card (Space)">Show Answer</button>
+              <button class="btn-secondary" id="nextBtn" title="Next card (→)">Next →</button>
+            </div>
+
+            <div class="rating-controls hidden" id="ratingControls">
+              <span class="rating-prompt">How well did you recall this?</span>
+              <div class="rating-buttons">
+                <button class="rate-btn rate-again" data-rating="1"><kbd>1</kbd> Again <small>Re-queue</small></button>
+                <button class="rate-btn rate-hard" data-rating="2"><kbd>2</kbd> Hard <small>12 hrs</small></button>
+                <button class="rate-btn rate-good" data-rating="3"><kbd>3</kbd> Good <small>2 days</small></button>
+                <button class="rate-btn rate-easy" data-rating="4"><kbd>4</kbd> Easy <small>Mastered</small></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyboard Shortcuts Legend -->
+          <div class="shortcuts-bar">
+            <span><kbd>Space</kbd> Flip</span>
+            <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+            <span><kbd>1</kbd>–<kbd>4</kbd> Rate Mastery</span>
+            <span><kbd>B</kbd> Bookmark</span>
+            <span><kbd>S</kbd> Shuffle</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 1B: PRACTICE CALCULATIONS ==================== -->
+      <section id="view-practice" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Interactive Calculation Practice Lab</h2>
+            <p>Practice all 11 exam calculation types step-by-step using <strong>real past exam numbers</strong> or <strong>unlimited randomized problems</strong>. Both <code>.</code> and <code>,</code> decimals are accepted.</p>
+          </div>
+          <div class="practice-score-pill" id="practiceScorePill">0 / 11 Problem Types Solved</div>
+        </div>
+
+        <div class="practice-layout">
+          <!-- Problem Selector List -->
+          <aside class="practice-sidebar" id="practiceSidebar" aria-label="Calculation problem types"></aside>
+
+          <!-- Active Problem Workspace -->
+          <div class="practice-workspace" id="practiceWorkspace">
+            <div class="practice-head">
+              <div>
+                <div class="card-badges" id="practiceBadges"></div>
+                <h3 class="practice-title" id="practiceTitle"></h3>
+                <p class="practice-exam-ref" id="practiceExamRef"></p>
+              </div>
+              <div class="practice-mode-controls">
+                <select id="practicePresetSelect" aria-label="Select past exam preset"></select>
+                <button class="btn-primary" id="practiceRandomBtn" type="button">🎲 New Random Numbers</button>
+                <button class="btn-secondary" id="toggleExamSheetBtn" type="button">📄 Exam Formula Sheet</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Official Exam Formula Sheet Drawer -->
+            <div class="exam-sheet-drawer hidden" id="examSheetDrawer">
+              <div class="drawer-head">
+                <strong>Official Exam Formula Sheet (Last Page of Exam)</strong>
+                <button class="btn-link" id="closeExamSheetBtn" type="button">Hide ✕</button>
+              </div>
+              <div class="drawer-formulas" id="drawerFormulas"></div>
+            </div>
+
+            <!-- Problem Statement & Given Table -->
+            <div class="practice-prompt" id="practicePrompt"></div>
+            <div class="practice-given-wrap">
+              <table class="card-table practice-given-table" id="practiceGivenTable"></table>
+            </div>
+
+            <!-- Interactive Step Inputs -->
+            <div class="practice-steps" id="practiceSteps"></div>
+
+            <!-- Feedback Banner -->
+            <div class="practice-result-banner hidden" id="practiceResultBanner"></div>
+
+            <!-- Action Buttons -->
+            <div class="practice-actions">
+              <button class="btn-primary" id="checkPracticeBtn" type="button">✓ Check My Answers</button>
+              <button class="btn-secondary" id="toggleSolutionBtn" type="button">👁 Show Worked Solution</button>
+              <button class="btn-secondary" id="clearPracticeBtn" type="button">↺ Clear Inputs</button>
+            </div>
+
+            <!-- Worked Solution Box -->
+            <div class="practice-solution hidden" id="practiceSolution">
+              <h4>Step-by-Step Worked Solution</h4>
+              <div id="practiceSolutionBody"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: BROWSE ALL ==================== -->
+      <section id="view-browse" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Browse &amp; Search All Cards</h2>
+            <p>Quickly scan definitions, worked exam solutions, tables, and diagrams—or jump any card into the Flashcards deck.</p>
+          </div>
+          <div class="browse-controls">
+            <input type="search" id="browseSearch" placeholder="Search questions, answers, slides, exams..." />
+            <select id="browseChapter">
+              <option value="all">All Chapters</option>
+            </select>
+            <button class="btn-secondary" id="expandAllBtn">Expand All</button>
+          </div>
+        </div>
+        <div class="browse-count" id="browseCount"></div>
+        <div class="browse-list" id="browseList"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: EXAM CROSS-REFERENCE ==================== -->
+      <section id="view-matrix" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Exam × Lecture Cross-Reference Matrix (2018–2026)</h2>
+            <p>Numbers show exact point values per semester (90 pts total per exam). Click any <strong>topic</strong> or <strong>exam</strong> to launch a focused flashcard session.</p>
+          </div>
+          <div class="matrix-legend">
+            <span class="heat-pill heat-high">20–32 pts</span>
+            <span class="heat-pill heat-med">10–19 pts</span>
+            <span class="heat-pill heat-low">1–9 pts</span>
+          </div>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="matrix-table" id="matrixTable"></table>
+        </div>
+
+        <h3 class="sub-heading">Practice by Specific Past Exam</h3>
+        <div class="exam-cards-grid" id="examCardsGrid"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: FORMULA SHEET & CALCULATOR ==================== -->
+      <section id="view-formulas" class="view">
+        <div class="section-header">
+          <div>
+            <h2>Exam Formula Sheet &amp; Interactive Practice Calculator</h2>
+            <p>Separated into formulas <strong>printed on the exam's last page</strong> vs. formulas &amp; numbers you <strong>must memorize</strong>.</p>
+          </div>
+        </div>
+
+        <div class="formula-columns">
+          <div class="formula-col">
+            <div class="col-badge badge-green">✓ Provided on Exam Formula Sheet</div>
+            <div id="providedFormulasList" class="formula-list"></div>
+          </div>
+          <div class="formula-col">
+            <div class="col-badge badge-amber">★ Must Memorize (Not on Formula Sheet)</div>
+            <div id="memorizeFormulasList" class="formula-list"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Practice Calculators -->
+        <h3 class="sub-heading">Interactive Practice Calculators (Test Your Own Exam Numbers)</h3>
+        <div class="calc-grid">
+          <!-- Calc 1: AS/RM w=1 -->
+          <div class="calc-card">
+            <h4>1. AS/RM (HBW) Cycle Time Calculator (w = 1)</h4>
+            <p class="calc-sub">Pre-loaded with WiSe 2025 Task 6 (30 pts)</p>
+            <div class="calc-inputs">
+              <label>n_x (horiz.)<input type="number" id="c_nx" value="80" step="1"></label>
+              <label>l_bay [m]<input type="number" id="c_lb" value="0.60" step="0.05"></label>
+              <label>n_z (vert.)<input type="number" id="c_nz" value="48" step="1"></label>
+              <label>h_bay [m]<input type="number" id="c_hb" value="0.50" step="0.05"></label>
+              <label>v_x [m/s]<input type="number" id="c_vx" value="6.00" step="0.1"></label>
+              <label>a_x [m/s²]<input type="number" id="c_ax" value="2.00" step="0.1"></label>
+              <label>a_z [m/s²]<input type="number" id="c_az" value="3.00" step="0.1"></label>
+              <label>t_y [s]<input type="number" id="c_ty" value="4.50" step="0.1"></label>
+            </div>
+            <div class="calc-output" id="calcAsrmOut"></div>
+          </div>
+
+          <!-- Calc 2: Turntable -->
+          <div class="calc-card">
+            <h4>2. Turntable Limit Performance Calculator</h4>
+            <p class="calc-sub">Pre-loaded with SoSe 2026 Task 4 (12 pts)</p>
+            <div class="calc-inputs">
+              <label>v_R [m/min]<input type="number" id="t_vr" value="24" step="1"></label>
+              <label>e_s straight [mm]<input type="number" id="t_es" value="1300" step="10"></label>
+              <label>s_in move-in [mm]<input type="number" id="t_sin" value="1360" step="10"></label>
+              <label>s_out exit [mm]<input type="number" id="t_sout" value="1400" step="10"></label>
+              <label>t_rot 90° [s]<input type="number" id="t_rot" value="5" step="0.5"></label>
+            </div>
+            <div class="calc-output" id="calcTurnOut"></div>
+          </div>
+
+          <!-- Calc 3: Start-Stop T_travel(s) -->
+          <div class="calc-card">
+            <h4>3. Discontinuous Start-Stop T_travel(s)</h4>
+            <p class="calc-sub">Shuttles, lifts, AGVs &amp; transfer cars</p>
+            <div class="calc-inputs">
+              <label>Distance s [m]<input type="number" id="s_dist" value="1.2" step="0.1"></label>
+              <label>v_max [m/s]<input type="number" id="s_vmax" value="4.0" step="0.1"></label>
+              <label>Accel a [m/s²]<input type="number" id="s_acc" value="2.0" step="0.1"></label>
+            </div>
+            <div class="calc-output" id="calcStopOut"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Study Progress &amp; Data</h3>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Your spaced-repetition progress and bookmarks are saved automatically in this browser's local storage.</p>
+        <div class="modal-stats" id="modalStats"></div>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="exportProgressBtn">⬇ Export Progress JSON</button>
+          <label class="btn-secondary file-label">⬆ Import Progress JSON<input type="file" id="importProgressInput" accept=".json" hidden /></label>
+          <button class="btn-danger" id="resetProgressBtn">🗑 Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic script tags ensure 100% offline compatibility even when opened directly via file:// -->
+  <script src="data/meta.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/cards-ch1.js"></script>
+  <script src="data/cards-ch2.js"></script>
+  <script src="data/cards-ch3.js"></script>
+  <script src="data/cards-ch4.js"></script>
+  <script src="data/cards-ch5.js"></script>
+  <script src="data/practice-problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { Cpu, Layers, Lock, TerminalSquare } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Cpu, Globe, Layers, Lock, TerminalSquare } from 'lucide-react';
 
 interface CaseStudy {
   id: string;
@@ -98,10 +98,10 @@ export function ProjectShowcase() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-              02 // Core Systems
+              02 // Core Systems &amp; Hosted Tools
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
-              Architecture &amp; Engineering Breakdown
+              Quant Architecture &amp; Live Web Projects
             </h2>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 font-mono text-xs text-amber-300">
@@ -179,6 +179,119 @@ export function ProjectShowcase() {
             </article>
           ))}
         </div>
+
+        {/* Hosted Interactive Web Project: Logistics Systems Flashcards */}
+        <article className="panel-surface mt-6 rounded-xl p-6 transition-colors">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1B2634] pb-4">
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <BookOpen className="h-4 w-4 text-emerald-400" />
+              <span className="text-slate-400">APP // 03 · HOCHSCHULE HEILBRONN</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                <Globe className="h-3 w-3" />
+                LIVE WEB APP · ACCESS ANYWHERE
+              </span>
+              <a
+                href="/logistics-flashcards/"
+                className="inline-flex items-center gap-1.5 rounded bg-emerald-500 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#04100C] transition-colors hover:bg-emerald-400"
+              >
+                <span>Launch Flashcards App</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <h3 className="text-xl font-semibold tracking-tight text-slate-50">
+                Logistics Systems — Flashcards &amp; Calculation Lab
+              </h3>
+              <p className="mt-1 font-mono text-xs text-emerald-400/90">
+                Exam-cross-referenced study platform for G1 (382001 / 382501)
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                Zero-dependency browser study app cross-referencing all 5 lecture chapters with 12
+                past exams (2018–2026). Built to run anywhere—desktop or mobile—with local spaced-repetition
+                persistence and JSON progress export/import.
+              </p>
+
+              <div className="mt-5 grid grid-cols-2 gap-2.5">
+                {[
+                  { label: 'FLASHCARDS', value: '96 Cross-Ref' },
+                  { label: 'CALC LABS', value: '11 Problem Types' },
+                  { label: 'PAST EXAMS', value: '12 Semesters' },
+                  { label: 'PERSISTENCE', value: 'Local + JSON' },
+                ].map((m) => (
+                  <div
+                    key={m.label}
+                    className="rounded border border-[#1B2634] bg-[#070B10] px-3 py-2.5"
+                  >
+                    <div className="font-mono text-[10px] text-slate-500">{m.label}</div>
+                    <div className="mt-1 font-mono text-xs font-medium text-slate-100 tabular-nums">
+                      {m.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+              {[
+                {
+                  label: 'Spaced-Repetition Deck & SVG Diagrams',
+                  detail:
+                    '96 cards mapped to exact slides and exam tasks with 11 inline vector diagrams, keyboard shortcuts, bookmarks, and dark/light mode.',
+                },
+                {
+                  label: 'Interactive Calculation Practice Lab',
+                  detail:
+                    '11 step-by-step calculation types (AS/RM w=1, Turntable, 90° Converter, Shuttle-Lift, Racks, Blank Opt.) with real past-exam presets and unlimited randomized numbers.',
+                },
+                {
+                  label: 'Exam × Lecture Cross-Ref Matrix',
+                  detail:
+                    'Point-weighted 2018–2026 heatmap—click any topic or semester to launch a focused flashcard session immediately.',
+                },
+                {
+                  label: 'Formula Sheet & Live Calculators',
+                  detail:
+                    'Splits formulas provided on the official exam sheet from values to memorize, paired with interactive AS/RM, Turntable, and Start-Stop calculators.',
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-lg border border-[#16202C] bg-[#080D13] p-3.5"
+                >
+                  <div className="font-mono text-xs font-semibold text-slate-200">{item.label}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1B2634] pt-4">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Cpu className="mr-1 h-3.5 w-3.5 text-slate-500" />
+              {['Vanilla JS', 'HTML5 / CSS3', 'Inline SVG', 'LocalStorage', 'Zero Dependencies'].map(
+                (tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-[#1E2B3A] bg-[#0B1117] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                  >
+                    {tech}
+                  </span>
+                )
+              )}
+            </div>
+            <a
+              href="/logistics-flashcards/"
+              className="font-mono text-xs text-emerald-400 hover:text-emerald-300"
+            >
+              gudwidfud.github.io/logistics-flashcards/ →
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   );
