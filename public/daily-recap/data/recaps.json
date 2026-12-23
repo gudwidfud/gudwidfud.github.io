@@ -3,9 +3,9 @@
     "title": "HHN ILIAS Daily Recap",
     "institution": "Hochschule Heilbronn",
     "schedule": "Weekdays (Mon–Fri) at 18:00 Europe/Berlin",
-    "lastUpdated": "2026-12-21T19:16:00+01:00",
+    "lastUpdated": "2026-12-23T20:03:00+01:00",
     "baselineCompleted": true,
-    "totalRuns": 1
+    "totalRuns": 2
   },
   "subjects": [
     {
@@ -112,21 +112,111 @@
         }
       ],
       "trackedResources": [
-        { "id": "fold-971481", "title": "Lecture notes (Chapters 1–5)", "type": "folder", "modified": "2026-12-21", "url": "https://ilias.hs-heilbronn.de/go/fold/971481" },
-        { "id": "file-ls-ch1", "title": "LS_engl_Chap01_2x1.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/971481" },
-        { "id": "file-ls-ch2", "title": "LS_engl_Chap02_2x1.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/971481" },
-        { "id": "file-ls-ch3", "title": "LS_engl_Chap03_2x1.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/971481" },
-        { "id": "file-ls-ch4", "title": "LS_engl_Chap04_2x1.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/971481" },
-        { "id": "file-ls-ch5", "title": "BEL_LogisticsSystems_engl_Kap05_2x1.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/971481" },
-        { "id": "fold-1094937", "title": "Catalog with practice questions (15 ILIAS tests)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1094937" },
-        { "id": "988811", "title": "LS_engl_Exercise_PackagePattern.pdf", "type": "file", "modified": "2025-11-11", "url": "https://ilias.hs-heilbronn.de/go/fold/971544" },
-        { "id": "fold-987656", "title": "Old exams for practice (15 files, 2018–SoSe2026)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/987656" },
-        { "id": "copa-1096984", "title": "Python script for blank optimisation", "type": "page", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/copa/1096984" },
-        { "id": "fold-982703", "title": "Additional Information (5 items)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/982703" },
-        { "id": "1084471", "title": "Packaging_Assignment_Tutorial_LS_BEngBEL.pdf", "type": "file", "modified": "2026-10-02", "url": "https://ilias.hs-heilbronn.de/go/fold/1084470" },
-        { "id": "1097565", "title": "LoadingUnits_Assignment_Tutorial_LS_BEngBEL.pdf", "type": "file", "modified": "2026-11-05", "url": "https://ilias.hs-heilbronn.de/go/fold/1084470" },
-        { "id": "1109953", "title": "StorageSystems_Assignment_Tutorial_LS_BEngBEL.pdf", "type": "file", "modified": "2026-12-10", "url": "https://ilias.hs-heilbronn.de/go/fold/1084470" },
-        { "id": "fold-1067338", "title": "Votings (currently empty)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1067338" }
+        {
+          "id": "fold-971481",
+          "title": "Lecture notes (Chapters 1–5)",
+          "type": "folder",
+          "modified": "2026-12-21",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/971481"
+        },
+        {
+          "id": "file-ls-ch1",
+          "title": "LS_engl_Chap01_2x1.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/971481"
+        },
+        {
+          "id": "file-ls-ch2",
+          "title": "LS_engl_Chap02_2x1.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/971481"
+        },
+        {
+          "id": "file-ls-ch3",
+          "title": "LS_engl_Chap03_2x1.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/971481"
+        },
+        {
+          "id": "file-ls-ch4",
+          "title": "LS_engl_Chap04_2x1.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/971481"
+        },
+        {
+          "id": "file-ls-ch5",
+          "title": "BEL_LogisticsSystems_engl_Kap05_2x1.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/971481"
+        },
+        {
+          "id": "fold-1094937",
+          "title": "Catalog with practice questions (15 ILIAS tests)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1094937"
+        },
+        {
+          "id": "988811",
+          "title": "LS_engl_Exercise_PackagePattern.pdf",
+          "type": "file",
+          "modified": "2025-11-11",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/971544"
+        },
+        {
+          "id": "fold-987656",
+          "title": "Old exams for practice (15 files, 2018–SoSe2026)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/987656"
+        },
+        {
+          "id": "copa-1096984",
+          "title": "Python script for blank optimisation",
+          "type": "page",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/copa/1096984"
+        },
+        {
+          "id": "fold-982703",
+          "title": "Additional Information (5 items)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/982703"
+        },
+        {
+          "id": "1084471",
+          "title": "Packaging_Assignment_Tutorial_LS_BEngBEL.pdf",
+          "type": "file",
+          "modified": "2026-10-02",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1084470"
+        },
+        {
+          "id": "1097565",
+          "title": "LoadingUnits_Assignment_Tutorial_LS_BEngBEL.pdf",
+          "type": "file",
+          "modified": "2026-11-05",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1084470"
+        },
+        {
+          "id": "1109953",
+          "title": "StorageSystems_Assignment_Tutorial_LS_BEngBEL.pdf",
+          "type": "file",
+          "modified": "2026-12-10",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1084470"
+        },
+        {
+          "id": "fold-1067338",
+          "title": "Votings (currently empty)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1067338"
+        }
       ]
     },
     {
@@ -230,26 +320,146 @@
         }
       ],
       "trackedResources": [
-        { "id": "1084978", "title": "RM_PCI- Lecture_1", "type": "file", "modified": "2026-10-04", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1082444", "title": "RM_PCI_Lecture_2_Introduction_to_Hamster", "type": "file", "modified": "2026-09-29", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1086081", "title": "Assignment 1", "type": "exercise", "modified": "2026-10-06", "url": "https://ilias.hs-heilbronn.de/go/exc/1086081" },
-        { "id": "1089397", "title": "RM_Lecture_3_Instructions_and_Programs", "type": "file", "modified": "2026-10-13", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1089495", "title": "RM_Lecture_4_Procedures", "type": "file", "modified": "2026-10-13", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1092492", "title": "Assignment 2 (Procedures_Tasks.pdf)", "type": "exercise", "modified": "2026-10-20", "url": "https://ilias.hs-heilbronn.de/go/exc/1092492" },
-        { "id": "1092508", "title": "RM_Lecture_5_Propositional_Logic", "type": "file", "modified": "2026-10-20", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1098169", "title": "RM_Lecture_6_Control_Structures_If", "type": "file", "modified": "2026-11-08", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1099306", "title": "RM_Lecture_6_Control_Structures", "type": "file", "modified": "2026-11-11", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1099323", "title": "Assignment 4 (Assignment_4_PCS1.pdf)", "type": "exercise", "modified": "2026-11-17", "url": "https://ilias.hs-heilbronn.de/go/exc/1099323" },
-        { "id": "1101816", "title": "RM_Lecture_7_Boolean_Fun_I", "type": "file", "modified": "2026-11-18", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1102042", "title": "Assignment 5 (Assignment_5.pdf)", "type": "exercise", "modified": "2026-11-25", "url": "https://ilias.hs-heilbronn.de/go/exc/1102042" },
-        { "id": "1103533", "title": "RM_Lecture_9_Program_Design", "type": "file", "modified": "2026-11-24", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1103617", "title": "RM_Lecture_8_Boolean_Fun_II", "type": "file", "modified": "2026-11-24", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1108270", "title": "RM_Lecture_10_Variables_PartI", "type": "file", "modified": "2026-12-06", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1109735", "title": "Assignment_6 (Assignment.pdf)", "type": "exercise", "modified": "2026-12-16", "url": "https://ilias.hs-heilbronn.de/go/exc/1109735" },
-        { "id": "1111009", "title": "RM_Variables", "type": "file", "modified": "2026-12-15", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1111037", "title": "Tasks (Lecture 12)", "type": "file", "modified": "2026-12-15", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1111104", "title": "Practical_CS_Programming_Practice_Questions", "type": "file", "modified": "2026-12-15", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" },
-        { "id": "1111125", "title": "Tasks_Solutions (Lecture 12)", "type": "file", "modified": "2026-12-15", "url": "https://ilias.hs-heilbronn.de/go/crs/949453" }
+        {
+          "id": "1084978",
+          "title": "RM_PCI- Lecture_1",
+          "type": "file",
+          "modified": "2026-10-04",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1082444",
+          "title": "RM_PCI_Lecture_2_Introduction_to_Hamster",
+          "type": "file",
+          "modified": "2026-09-29",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1086081",
+          "title": "Assignment 1",
+          "type": "exercise",
+          "modified": "2026-10-06",
+          "url": "https://ilias.hs-heilbronn.de/go/exc/1086081"
+        },
+        {
+          "id": "1089397",
+          "title": "RM_Lecture_3_Instructions_and_Programs",
+          "type": "file",
+          "modified": "2026-10-13",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1089495",
+          "title": "RM_Lecture_4_Procedures",
+          "type": "file",
+          "modified": "2026-10-13",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1092492",
+          "title": "Assignment 2 (Procedures_Tasks.pdf)",
+          "type": "exercise",
+          "modified": "2026-10-20",
+          "url": "https://ilias.hs-heilbronn.de/go/exc/1092492"
+        },
+        {
+          "id": "1092508",
+          "title": "RM_Lecture_5_Propositional_Logic",
+          "type": "file",
+          "modified": "2026-10-20",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1098169",
+          "title": "RM_Lecture_6_Control_Structures_If",
+          "type": "file",
+          "modified": "2026-11-08",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1099306",
+          "title": "RM_Lecture_6_Control_Structures",
+          "type": "file",
+          "modified": "2026-11-11",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1099323",
+          "title": "Assignment 4 (Assignment_4_PCS1.pdf)",
+          "type": "exercise",
+          "modified": "2026-11-17",
+          "url": "https://ilias.hs-heilbronn.de/go/exc/1099323"
+        },
+        {
+          "id": "1101816",
+          "title": "RM_Lecture_7_Boolean_Fun_I",
+          "type": "file",
+          "modified": "2026-11-18",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1102042",
+          "title": "Assignment 5 (Assignment_5.pdf)",
+          "type": "exercise",
+          "modified": "2026-11-25",
+          "url": "https://ilias.hs-heilbronn.de/go/exc/1102042"
+        },
+        {
+          "id": "1103533",
+          "title": "RM_Lecture_9_Program_Design",
+          "type": "file",
+          "modified": "2026-11-24",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1103617",
+          "title": "RM_Lecture_8_Boolean_Fun_II",
+          "type": "file",
+          "modified": "2026-11-24",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1108270",
+          "title": "RM_Lecture_10_Variables_PartI",
+          "type": "file",
+          "modified": "2026-12-06",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1109735",
+          "title": "Assignment_6 (Assignment.pdf)",
+          "type": "exercise",
+          "modified": "2026-12-16",
+          "url": "https://ilias.hs-heilbronn.de/go/exc/1109735"
+        },
+        {
+          "id": "1111009",
+          "title": "RM_Variables",
+          "type": "file",
+          "modified": "2026-12-15",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1111037",
+          "title": "Tasks (Lecture 12)",
+          "type": "file",
+          "modified": "2026-12-15",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1111104",
+          "title": "Practical_CS_Programming_Practice_Questions",
+          "type": "file",
+          "modified": "2026-12-15",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        },
+        {
+          "id": "1111125",
+          "title": "Tasks_Solutions (Lecture 12)",
+          "type": "file",
+          "modified": "2026-12-15",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949453"
+        }
       ]
     },
     {
@@ -336,12 +546,48 @@
         }
       ],
       "trackedResources": [
-        { "id": "copa-970580", "title": "Course Overview", "type": "page", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/copa/970580" },
-        { "id": "fold-973166", "title": "Lecture Notes (22 files: 01_Functions to 13_Linear_Algebra_solution)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/973166" },
-        { "id": "fold-989533", "title": "Review_Midterm (3 files)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/989533" },
-        { "id": "fold-1001985", "title": "Review_Exam (Exam_Practice, Exam_Practice_Solved, Review_Exam_2026-01-07)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1001985" },
-        { "id": "fold-1082002", "title": "Lecture Videos (11 video links: Functions 1–5, DiffCalc 1–4, Sequences, Series)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1082002" },
-        { "id": "fold-970546", "title": "Resources (41 files: Weeks 1–11 Exercises & Solutions + OpenStax Calculus 1–3 + LADW)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/970546" }
+        {
+          "id": "copa-970580",
+          "title": "Course Overview",
+          "type": "page",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/copa/970580"
+        },
+        {
+          "id": "fold-973166",
+          "title": "Lecture Notes (22 files: 01_Functions to 13_Linear_Algebra_solution)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/973166"
+        },
+        {
+          "id": "fold-989533",
+          "title": "Review_Midterm (3 files)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/989533"
+        },
+        {
+          "id": "fold-1001985",
+          "title": "Review_Exam (Exam_Practice, Exam_Practice_Solved, Review_Exam_2026-01-07)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1001985"
+        },
+        {
+          "id": "fold-1082002",
+          "title": "Lecture Videos (11 video links: Functions 1–5, DiffCalc 1–4, Sequences, Series)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1082002"
+        },
+        {
+          "id": "fold-970546",
+          "title": "Resources (41 files: Weeks 1–11 Exercises & Solutions + OpenStax Calculus 1–3 + LADW)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/970546"
+        }
       ]
     },
     {
@@ -421,11 +667,41 @@
         }
       ],
       "trackedResources": [
-        { "id": "1079338", "title": "Syllabus - Business Management and Logistics Processes.docx", "type": "file", "modified": "2026-09-23", "url": "https://ilias.hs-heilbronn.de/go/crs/949455" },
-        { "id": "fold-984796", "title": "Assessment Materials (Case Study details, Google Docs Link, Template)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/984796" },
-        { "id": "fold-1079337", "title": "Lecture Materials (21 files: Lectures 1 through 11a)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1079337" },
-        { "id": "fold-1079336", "title": "Solutions to Calculation Questions (8 files: EOQ, ABC, T-accounts, P&L/BS, Stock Valuation 1–4)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1079336" },
-        { "id": "fold-1105822", "title": "Upload folder for Case Study information (2 files)", "type": "folder", "modified": "2026-12-15", "url": "https://ilias.hs-heilbronn.de/go/fold/1105822" }
+        {
+          "id": "1079338",
+          "title": "Syllabus - Business Management and Logistics Processes.docx",
+          "type": "file",
+          "modified": "2026-09-23",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949455"
+        },
+        {
+          "id": "fold-984796",
+          "title": "Assessment Materials (Case Study details, Google Docs Link, Template)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/984796"
+        },
+        {
+          "id": "fold-1079337",
+          "title": "Lecture Materials (21 files: Lectures 1 through 11a)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1079337"
+        },
+        {
+          "id": "fold-1079336",
+          "title": "Solutions to Calculation Questions (8 files: EOQ, ABC, T-accounts, P&L/BS, Stock Valuation 1–4)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1079336"
+        },
+        {
+          "id": "fold-1105822",
+          "title": "Upload folder for Case Study information (2 files)",
+          "type": "folder",
+          "modified": "2026-12-15",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1105822"
+        }
       ]
     },
     {
@@ -493,19 +769,97 @@
         }
       ],
       "trackedResources": [
-        { "id": "1085116", "title": "Declaration on the use of generative AI systems.docx", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975680" },
-        { "id": "1085114", "title": "Guidelines for writing papers.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975680" },
-        { "id": "1100663", "title": "PPT template ENGLISH.pptx", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975680" },
-        { "id": "1085115", "title": "Recommendations and guidelines for scientific publications.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975680" },
-        { "id": "1099441", "title": "WI_HUGS_Eidesstattliche Erklaerung_V1.3 (1)-1.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975680" },
-        { "id": "1085384", "title": "1 Introduction.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" },
-        { "id": "1091860", "title": "2. practical study work.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" },
-        { "id": "1091856", "title": "3. scientific working.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" },
-        { "id": "1096291", "title": "4. Literature.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" },
-        { "id": "1100633", "title": "5. scientific text.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" },
-        { "id": "1103109", "title": "6. Oral Presentation.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" },
-        { "id": "1106328", "title": "7. Exam.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" },
-        { "id": "1110650", "title": "Scientific Work WS26_27 Teams.pdf", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/975687" }
+        {
+          "id": "1085116",
+          "title": "Declaration on the use of generative AI systems.docx",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975680"
+        },
+        {
+          "id": "1085114",
+          "title": "Guidelines for writing papers.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975680"
+        },
+        {
+          "id": "1100663",
+          "title": "PPT template ENGLISH.pptx",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975680"
+        },
+        {
+          "id": "1085115",
+          "title": "Recommendations and guidelines for scientific publications.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975680"
+        },
+        {
+          "id": "1099441",
+          "title": "WI_HUGS_Eidesstattliche Erklaerung_V1.3 (1)-1.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975680"
+        },
+        {
+          "id": "1085384",
+          "title": "1 Introduction.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        },
+        {
+          "id": "1091860",
+          "title": "2. practical study work.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        },
+        {
+          "id": "1091856",
+          "title": "3. scientific working.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        },
+        {
+          "id": "1096291",
+          "title": "4. Literature.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        },
+        {
+          "id": "1100633",
+          "title": "5. scientific text.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        },
+        {
+          "id": "1103109",
+          "title": "6. Oral Presentation.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        },
+        {
+          "id": "1106328",
+          "title": "7. Exam.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        },
+        {
+          "id": "1110650",
+          "title": "Scientific Work WS26_27 Teams.pdf",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/975687"
+        }
       ]
     },
     {
@@ -552,17 +906,67 @@
         }
       ],
       "trackedResources": [
-        { "id": "fold-1080773", "title": "A - Lessons 1 to 12 (13 PDFs: 01a–12)", "type": "folder", "modified": "2026-09-25", "url": "https://ilias.hs-heilbronn.de/go/fold/1080773" },
-        { "id": "fold-1080805", "title": "B - Exam Preparation (currently empty)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1080805" },
-        { "id": "fold-1080804", "title": "B - Handout (13 student handouts)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1080804" },
-        { "id": "fold-1089142", "title": "B - Presentation als pdf File (12 presentations)", "type": "folder", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/fold/1089142" },
-        { "id": "1080810", "title": "Essay - Please upload here", "type": "exercise", "modified": "2026-10-31", "url": "https://ilias.hs-heilbronn.de/go/exc/1080810" },
-        { "id": "1080815", "title": "Essay criteria - form for correction.docx", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/crs/949458" },
-        { "id": "1080817", "title": "Presentation Sample.pptx", "type": "file", "modified": "baseline", "url": "https://ilias.hs-heilbronn.de/go/crs/949458" }
+        {
+          "id": "fold-1080773",
+          "title": "A - Lessons 1 to 12 (13 PDFs: 01a–12)",
+          "type": "folder",
+          "modified": "2026-09-25",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1080773"
+        },
+        {
+          "id": "fold-1080805",
+          "title": "B - Exam Preparation (currently empty)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1080805"
+        },
+        {
+          "id": "fold-1080804",
+          "title": "B - Handout (13 student handouts)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1080804"
+        },
+        {
+          "id": "fold-1089142",
+          "title": "B - Presentation als pdf File (12 presentations)",
+          "type": "folder",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/fold/1089142"
+        },
+        {
+          "id": "1080810",
+          "title": "Essay - Please upload here",
+          "type": "exercise",
+          "modified": "2026-10-31",
+          "url": "https://ilias.hs-heilbronn.de/go/exc/1080810"
+        },
+        {
+          "id": "1080815",
+          "title": "Essay criteria - form for correction.docx",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949458"
+        },
+        {
+          "id": "1080817",
+          "title": "Presentation Sample.pptx",
+          "type": "file",
+          "modified": "baseline",
+          "url": "https://ilias.hs-heilbronn.de/go/crs/949458"
+        }
       ]
     }
   ],
   "history": [
+    {
+      "date": "2026-12-23",
+      "timestamp": "2026-12-23T20:03:00+01:00",
+      "type": "daily",
+      "headline": "Daily Scan — All 6 HHN ILIAS Courses Checked (235 Items Tracked, No New Course Uploads)",
+      "subjectsUpdated": [],
+      "unchangedCount": 6
+    },
     {
       "date": "2026-12-21",
       "timestamp": "2026-12-21T19:16:00+01:00",
