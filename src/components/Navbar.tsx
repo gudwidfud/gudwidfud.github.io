@@ -1,4 +1,4 @@
-import { BookOpen, Github, Terminal } from 'lucide-react';
+import { BookOpen, Github, Terminal, UtensilsCrossed } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'suite', label: '01 / Suite' },
@@ -26,26 +26,34 @@ export function Navbar() {
           </div>
         </a>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 lg:gap-5 md:flex" aria-label="Primary">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="font-mono text-xs text-slate-400 transition-colors hover:text-emerald-400"
+              className="whitespace-nowrap font-mono text-xs text-slate-400 transition-colors hover:text-emerald-400"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <span className="hidden items-center gap-1.5 rounded border border-[#1B2634] bg-[#0B1117] px-2.5 py-1 font-mono text-[11px] text-slate-400 lg:inline-flex">
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="hidden items-center gap-1.5 whitespace-nowrap rounded border border-[#1B2634] bg-[#0B1117] px-2.5 py-1 font-mono text-[11px] text-slate-400 xl:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             HEILBRONN // DE
           </span>
           <a
+            href="/weekly-recipes/"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-sky-500/35 bg-sky-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-500/20"
+            title="Open Weekly Lidl Recipes & Shopping List"
+          >
+            <UtensilsCrossed className="h-3.5 w-3.5" />
+            <span>Recipes</span>
+          </a>
+          <a
             href="/logistics-flashcards/"
-            className="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-500/20"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-500/20"
             title="Open Logistics Systems Flashcards App"
           >
             <BookOpen className="h-3.5 w-3.5" />
