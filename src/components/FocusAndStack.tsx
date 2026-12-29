@@ -59,7 +59,7 @@ export function FocusAndStack() {
     <section id="focus" className="py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-          05 // Philosophy &amp; Technical Stack
+          04 // Philosophy &amp; Technical Stack
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
           Built around transparency, flexibility, and AI-enabled speed.

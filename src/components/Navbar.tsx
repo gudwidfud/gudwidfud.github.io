@@ -4,8 +4,7 @@ const NAV_ITEMS = [
   { id: 'suite', label: '01 / Suite' },
   { id: 'systems', label: '02 / Projects' },
   { id: 'lab', label: '03 / Batman Lab' },
-  { id: 'pipeline', label: '04 / Pipeline' },
-  { id: 'focus', label: '05 / Focus' },
+  { id: 'focus', label: '04 / Focus' },
 ];
 
 export function Navbar() {

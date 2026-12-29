@@ -9,8 +9,8 @@ export function Footer() {
             gudwidfud <span className="text-slate-600">//</span> Hochschule Heilbronn
           </div>
           <p className="mt-1 text-[11px] text-slate-500">
-            All interactive calculations and terminal previews use synthetic data for educational
-            &amp; technical demonstration only—not financial advice.
+            All interactive calculations use synthetic data for educational &amp; technical
+            demonstration only—not financial advice.
           </p>
         </div>
 

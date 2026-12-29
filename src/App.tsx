@@ -3,7 +3,6 @@ import { Hero } from './components/Hero';
 import { SuiteArchitecture } from './components/SuiteArchitecture';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { BatmanLab } from './components/BatmanLab';
-import { TerminalPipeline } from './components/TerminalPipeline';
 import { FocusAndStack } from './components/FocusAndStack';
 import { Footer } from './components/Footer';
 
@@ -16,7 +15,6 @@ export default function App() {
         <SuiteArchitecture />
         <ProjectShowcase />
         <BatmanLab />
-        <TerminalPipeline />
         <FocusAndStack />
       </main>
       <Footer />
