@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -19,10 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       recap_updated: ${{ steps.check_recap.outputs.updated }}
+      recipes_updated: ${{ steps.check_recipes.outputs.updated }}
+      recipes_summary: ${{ steps.check_recipes.outputs.summary }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 2
       - name: Check if daily-recap data updated
         id: check_recap
@@ -31,6 +35,17 @@ jobs:
             echo "updated=true" >> "$GITHUB_OUTPUT"
           else
             echo "updated=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check if weekly-recipes data updated
+        id: check_recipes
+        run: |
+          if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^public/weekly-recipes/data/weekly-plan.json$'; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+            SUMMARY=$(node -e 'const d = JSON.parse(require("fs").readFileSync("public/weekly-recipes/data/weekly-plan.json","utf8")); const w = d.currentWeek; console.log(`${w.weekLabel} · Est. Lidl basket €${w.stats.estimatedCheckoutTotal.toFixed(2)} (${w.stats.freshItemCount} items)`);')
+            echo "summary=${SUMMARY}" >> "$GITHUB_OUTPUT"
+          else
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            echo "summary=" >> "$GITHUB_OUTPUT"
           fi
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -68,5 +83,20 @@ jobs:
               -H "Tags: books,white_check_mark" \
               -H "Click: https://gudwidfud.github.io/daily-recap/" \
               -d "Your updated HHN ILIAS course recap is now live on gudwidfud.github.io/daily-recap (check Antigravity for private emails)." \
+              "https://ntfy.sh/${NTFY_TOPIC}"
+          fi
+      - name: Send ntfy weekly Lidl recipes notification
+        if: needs.build.outputs.recipes_updated == 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RECIPES_SUMMARY: ${{ needs.build.outputs.recipes_summary }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ]; then
+            curl -sSf -X POST \
+              -H "Title: Weekly Lidl Recipes Live" \
+              -H "Priority: default" \
+              -H "Tags: shallow_pan_of_food,shopping_cart" \
+              -H "Click: https://gudwidfud.github.io/weekly-recipes/" \
+              -d "New 7-day dinner plan & Lidl DE shopping list live: ${RECIPES_SUMMARY}" \
               "https://ntfy.sh/${NTFY_TOPIC}"
           fi

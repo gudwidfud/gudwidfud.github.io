@@ -1,0 +1,75 @@
+name: Weekly Lidl Recipes
+
+on:
+  schedule:
+    # Runs every Sunday at 07:00 UTC (08:00 CET / 09:00 CEST, Europe/Berlin)
+    - cron: "0 7 * * 0"
+  workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: "Force a fresh menu re-roll even if this week is already published"
+        type: boolean
+        default: true
+      use_live_discovery:
+        description: "Try pulling 1 live discovery recipe from TheMealDB (falls back to curated Lidl catalog)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "weekly-recipes"
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate weekly Lidl menu and shopping list
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_regenerate }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.use_live_discovery }}" = "false" ]; then
+            ARGS="$ARGS --no-api"
+          fi
+          node scripts/generate-weekly-recipes.mjs $ARGS
+
+      - name: Commit and push updated weekly plan
+        id: commit
+        run: |
+          git status --short
+          if git diff --quiet public/weekly-recipes/data/; then
+            echo "No changes to weekly recipe data — skipping commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          WEEK_ID=$(node -e 'const d = JSON.parse(require("fs").readFileSync("public/weekly-recipes/data/weekly-plan.json","utf8")); console.log(d.currentWeek.weekId);')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/weekly-recipes/data/weekly-plan.json public/weekly-recipes/data/lidl-prices.json
+          git commit -m "Weekly Lidl recipes & shopping list (${WEEK_ID})"
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: generate
+    if: needs.generate.outputs.pushed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

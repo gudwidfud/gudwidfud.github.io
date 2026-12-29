@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Lidl Table — 7-Day Recipes &amp; Shopping List (Lidl DE)</title>
+  <meta name="description" content="Automated weekly 7-day dinner plan and aisle-sorted Lidl Germany shopping list with EUR pack-size price estimates, serving scaling, and cooking checklists." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230050AA'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23FFD500' stroke-width='4.5'/%3E%3Cpath d='M22 33h20M26 24v16M38 24v16' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+              <path d="M7 2v20" />
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-title">Weekly Lidl Table</span>
+            <span class="brand-sub" id="brandSub">Lidl Deutschland · EUR € · Auto-refreshes Sundays 08:00 CET</span>
+          </div>
+        </div>
+
+        <nav class="tab-nav" role="tablist" aria-label="Meal planner sections">
+          <button class="tab-btn active" id="tab-menu" data-view="menu" role="tab" aria-selected="true" aria-controls="view-menu">
+            Weekly Menu
+          </button>
+          <button class="tab-btn" id="tab-shopping" data-view="shopping" role="tab" aria-selected="false" aria-controls="view-shopping">
+            Lidl List <span class="tab-count" id="shoppingBadge">0</span>
+          </button>
+          <button class="tab-btn" id="tab-archive" data-view="archive" role="tab" aria-selected="false" aria-controls="view-archive">
+            Archive &amp; Prices
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <a class="action-link" href="../" title="Return to gudwidfud.github.io">← Portfolio</a>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme" title="Toggle theme">
+            <span id="themeIcon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Archive Preview Notice (hidden unless viewing a past week) -->
+      <div class="archive-banner hidden" id="archiveBanner" role="status">
+        <div>
+          <strong>Viewing archived week:</strong> <span id="archiveBannerLabel"></span>
+        </div>
+        <button class="btn btn-sm btn-primary" id="returnCurrentWeekBtn" type="button">Back to Current Week</button>
+      </div>
+
+      <!-- Hero / Week Overview Strip -->
+      <section class="week-header" aria-label="Weekly overview">
+        <div class="week-header-top">
+          <div class="week-title-block">
+            <div class="week-eyebrow">
+              <span id="weekIdLabel">2026-W53</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span id="storeLabel">Lidl Deutschland</span>
+            </div>
+            <h1 class="week-heading" id="weekHeading">Loading this week’s menu…</h1>
+            <p class="week-subtitle" id="weekSubtitle">
+              7 balanced everyday dinners matched to real Lidl Germany shelf packs &amp; EUR prices.
+            </p>
+          </div>
+
+          <div class="controls-cluster">
+            <div class="servings-control" role="group" aria-label="Servings per meal">
+              <span class="control-label">Servings</span>
+              <div class="segmented" id="servingsSegmented">
+                <button type="button" class="seg-btn" data-servings="1">1</button>
+                <button type="button" class="seg-btn active" data-servings="2">2</button>
+                <button type="button" class="seg-btn" data-servings="3">3</button>
+                <button type="button" class="seg-btn" data-servings="4">4</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="metricsStrip" aria-label="Weekly cost and time summary"></div>
+      </section>
+
+      <!-- VIEW 1: WEEKLY MENU -->
+      <section id="view-menu" class="view active" role="tabpanel" aria-labelledby="tab-menu">
+        <div class="day-bar-wrap">
+          <div class="day-bar" id="dayJumpBar" role="navigation" aria-label="Jump to day"></div>
+          <div class="day-bar-hint">Toggle a day off if you’re eating out — the Lidl list recalculates live.</div>
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid"></div>
+      </section>
+
+      <!-- VIEW 2: LIDL SHOPPING LIST -->
+      <section id="view-shopping" class="view" role="tabpanel" aria-labelledby="tab-shopping">
+        <div class="shopping-layout">
+          <div class="shopping-main">
+            <div class="shopping-toolbar">
+              <div class="progress-block">
+                <div class="progress-meta">
+                  <span class="progress-label" id="trolleyProgressLabel">0 of 0 in trolley</span>
+                  <span class="progress-pct" id="trolleyProgressPct">0%</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="trolleyProgressFill"></div>
+                </div>
+              </div>
+              <div class="shopping-actions">
+                <button type="button" class="btn btn-secondary" id="copyListBtn">Copy List</button>
+                <button type="button" class="btn btn-secondary" id="printListBtn">Print</button>
+                <button type="button" class="btn btn-ghost" id="clearChecksBtn">Clear Ticks</button>
+              </div>
+            </div>
+
+            <div id="aisleListContainer"></div>
+
+            <!-- Collapsible Pantry Staples -->
+            <details class="pantry-section" id="pantrySection">
+              <summary class="pantry-summary">
+                <div>
+                  <span class="pantry-title">Pantry Staples &amp; Spices</span>
+                  <span class="pantry-de">Gewürze, Öle &amp; Vorrat</span>
+                </div>
+                <div class="pantry-meta" id="pantrySummaryMeta">Excluded by default · tap any item you’re out of</div>
+              </summary>
+              <div class="pantry-body" id="pantryListContainer"></div>
+            </details>
+          </div>
+
+          <!-- Sticky Receipt Card -->
+          <aside class="receipt-card" aria-label="Estimated Lidl checkout receipt">
+            <div class="receipt-head">
+              <span class="receipt-store">LIDL DEUTSCHLAND</span>
+              <span class="receipt-tag">ESTIMATED RECEIPT</span>
+            </div>
+            <div class="receipt-body" id="receiptSummary"></div>
+            <p class="receipt-footnote">
+              Estimates use standard Lidl DE shelf packs (EUR). Tap any item’s price on the left to adjust for local Heilbronn or Lidl Plus offers — overrides save in your browser.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ARCHIVE & PRICE GUIDE -->
+      <section id="view-archive" class="view" role="tabpanel" aria-labelledby="tab-archive">
+        <div class="archive-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Weekly Menu Archive</h2>
+                <p class="panel-sub" id="archiveStatsText">Published weeks and catalog rotation status.</p>
+              </div>
+            </div>
+            <div id="archiveList" class="archive-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <h2 class="panel-title">Lidl DE Reference Price Guide</h2>
+                <p class="panel-sub">Click any EUR price to customize your local Lidl shelf price.</p>
+              </div>
+              <div class="price-guide-controls">
+                <input type="search" id="priceSearchInput" class="search-input" placeholder="Filter ingredient or Lidl brand…" aria-label="Filter Lidl price guide" />
+                <button type="button" class="btn btn-ghost btn-sm" id="resetPricesBtn">Reset Overrides</button>
+              </div>
+            </div>
+            <div class="price-table-wrap">
+              <table class="price-table">
+                <thead>
+                  <tr>
+                    <th>Ingredient</th>
+                    <th>Lidl DE Product</th>
+                    <th>Pack</th>
+                    <th class="num">Price (€)</th>
+                  </tr>
+                </thead>
+                <tbody id="priceGuideBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Automated every Sunday at 08:00 Europe/Berlin via GitHub Actions · Zero external keys.</span>
+        <span id="footerUpdated">Last updated —</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Recipe Detail Modal / Drawer -->
+  <div class="modal-backdrop hidden" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalRecipeTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-nav-left">
+          <span class="modal-day-pill" id="modalDayPill">MONDAY</span>
+          <span class="modal-cuisine" id="modalCuisine">Mediterranean</span>
+          <span class="modal-discovery hidden" id="modalDiscoveryBadge">Live Discovery</span>
+        </div>
+        <div class="modal-nav-right">
+          <button type="button" class="icon-btn" id="modalPrevBtn" aria-label="Previous day" title="Previous day (←)">←</button>
+          <button type="button" class="icon-btn" id="modalNextBtn" aria-label="Next day" title="Next day (→)">→</button>
+          <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close recipe" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
