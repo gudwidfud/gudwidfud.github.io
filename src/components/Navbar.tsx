@@ -1,4 +1,4 @@
-import { BookOpen, Github, Terminal, UtensilsCrossed } from 'lucide-react';
+import { BookOpen, Gamepad2, Github, Terminal, UtensilsCrossed } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'suite', label: '01 / Suite' },
@@ -42,6 +42,14 @@ export function Navbar() {
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             HEILBRONN // DE
           </span>
+          <a
+            href="/shattered-crown/play/"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-amber-500/35 bg-amber-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-amber-300 transition-colors hover:border-amber-400 hover:bg-amber-500/20"
+            title="Play The Shattered Crown in Browser"
+          >
+            <Gamepad2 className="h-3.5 w-3.5" />
+            <span>Game</span>
+          </a>
           <a
             href="/weekly-recipes/"
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-sky-500/35 bg-sky-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-500/20"

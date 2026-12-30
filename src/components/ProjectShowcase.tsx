@@ -303,22 +303,29 @@ export function ProjectShowcase() {
           </div>
         </article>
 
-        {/* Android Mobile Strategy Game: The Shattered Crown */}
+        {/* Android & WebGL Strategy Game: The Shattered Crown */}
         <article id="shattered-crown" className="panel-surface mt-6 rounded-xl p-6 transition-colors">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1B2634] pb-4">
             <div className="flex items-center gap-2 font-mono text-xs">
               <Gamepad2 className="h-4 w-4 text-emerald-400" />
-              <span className="text-slate-400">GAME // 04 · GODOT 4.8 · ANDROID</span>
+              <span className="text-slate-400">GAME // 04 · GODOT 4.8 · WEBGL &amp; ANDROID</span>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
-                <Smartphone className="h-3 w-3" />
-                PIXEL 6+ ARM64 · 29 MB APK
+                <Globe className="h-3 w-3" />
+                LIVE IN BROWSER
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded border border-[#243244] bg-[#0B1117] px-2.5 py-0.5 font-mono text-[11px] text-amber-300/90">
-                <Lock className="h-3 w-3" />
-                PRIVATE REPO · CASE STUDY
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#243244] bg-[#0B1117] px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+                <Smartphone className="h-3 w-3 text-emerald-400" />
+                PIXEL 6+ ARM64 APK
               </span>
+              <a
+                href="/shattered-crown/play/"
+                className="inline-flex items-center gap-1.5 rounded bg-emerald-500 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#04100C] transition-colors hover:bg-emerald-400"
+              >
+                <span>Play in Browser</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
@@ -328,21 +335,21 @@ export function ProjectShowcase() {
                 The Shattered Crown — Isometric Base-Builder &amp; Realm War
               </h3>
               <p className="mt-1 font-mono text-xs text-emerald-400/90">
-                GoT-inspired 4-house Android strategy game with Google Drive appDataFolder saves
+                GoT-inspired 4-house strategy game · Playable WebGL build + Android APK with Drive sync
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">
                 Clash-style isometric base builder set on the fractured continent of Vaelor. Pledge
-                to one of four rival houses—the Frostborn, Emberkin, Gilded Crown, or Saltborn—to
-                fortify your stronghold, conquer 12 preset fortresses, reforge the Dawn Crown, and
-                hold back the undead Pale Host beyond the Rimewall.
+                to one of four rival houses—each led by a playable Champion Hero—to fortify your
+                stronghold up to Keep Lv 4, research troop upgrades and battle spells, decree Small
+                Council policies, conquer 12 preset fortresses, and stop the undead Pale Host.
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-2.5">
                 {[
-                  { label: 'FACTIONS', value: '4 + Pale Host' },
-                  { label: 'UNIQUE TROOPS', value: '12 Units (3/House)' },
-                  { label: 'CAMPAIGN', value: '12 Strongholds' },
-                  { label: 'CLOUD SAVE', value: 'Drive appData' },
+                  { label: 'FACTIONS & HEROES', value: '4 Houses + Champions' },
+                  { label: 'ROSTER & SPELLS', value: '12 Units · 4 Spells' },
+                  { label: 'CAMPAIGN', value: '12 Strongholds + Council' },
+                  { label: 'CLOUD & WEB SAVE', value: 'Drive · JSON · IDB' },
                 ].map((m) => (
                   <div
                     key={m.label}
@@ -358,10 +365,10 @@ export function ProjectShowcase() {
 
               <div className="mt-4 grid grid-cols-4 gap-2">
                 {[
-                  { id: 'frost', name: 'Frostborn' },
-                  { id: 'ember', name: 'Emberkin' },
-                  { id: 'gilded', name: 'Gilded' },
-                  { id: 'salt', name: 'Saltborn' },
+                  { id: 'frost', name: 'Frostborn', hero: 'Halvard' },
+                  { id: 'ember', name: 'Emberkin', hero: 'Ysolde' },
+                  { id: 'gilded', name: 'Gilded', hero: 'Seraphine' },
+                  { id: 'salt', name: 'Saltborn', hero: 'Greyhook' },
                 ].map((house) => (
                   <div
                     key={house.id}
@@ -373,7 +380,8 @@ export function ProjectShowcase() {
                       loading="lazy"
                       className="h-14 w-14 object-contain"
                     />
-                    <span className="mt-1 font-mono text-[10px] text-slate-400">{house.name}</span>
+                    <span className="mt-1 font-mono text-[10px] text-slate-200">{house.name}</span>
+                    <span className="font-mono text-[9px] text-emerald-400/80">{house.hero}</span>
                   </div>
                 ))}
               </div>
@@ -382,24 +390,24 @@ export function ProjectShowcase() {
             <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
               {[
                 {
-                  label: 'Isometric Base Building & Custom Textures',
+                  label: 'Playable House Heroes & Active Abilities',
                   detail:
-                    '8 building types (Keep, Gold Mine, Farmstead, Treasury, Barracks, War Camp, Archer Tower, Trebuchet, Walls) up to Lv 3 with 2 concurrent builders, ghost placement, drag-to-move, and painted isometric sprites.',
+                    'Deploy Lord Halvard (Winter’s Howl freeze), Queen Ysolde (Dragonfire Barrage), Lady Seraphine (Golden Aegis shield), or Thane Greyhook (Kraken Surge rage + Reaver summons) with manual cooldown abilities.',
                 },
                 {
-                  label: 'Tactical A* Combat & 12-Stage Campaign',
+                  label: 'War Forge, Troop Upgrades & Battle Spells',
                   detail:
-                    'Distinct faction rosters—ice-slowing Frost Archers, splash Flame Priestesses, flying Drakelings that ignore walls, and healing Tide Shamans—fighting across 12 deterministic strongholds with breakable walls and Keep garrisons.',
+                    'Upgrade house units from Lv 1 to Lv 3 (+24% HP & DPS per tier) and brew 4 cast-anywhere tactical spells—Frost Nova, Wildfire Vial, War Horn, and Tide Blessing.',
                 },
                 {
-                  label: 'Perimeter Raid Defense AI',
+                  label: '12 Buildings, Traps & Perimeter Raid AI',
                   detail:
-                    'Rival houses periodically raid your village (or trigger a live Test Defense). The AI analyzes weak perimeter flanks and dispatches staggered waves (tanks, ranged support, elite flankers) against your defenses.',
+                    'Build up to Keep Lv 4 with Wildfire Towers (emerald splash), Scorpion Ballistas (2× anti-air & anti-hero), Trebuchets, and Hidden Iron Spike Traps against multi-wave rival raids.',
                 },
                 {
-                  label: 'Google Drive Sync & Pixel 6+ Tuning',
+                  label: 'Small Council Decrees, SFX & Cross-Device Saves',
                   detail:
-                    'Zero-plugin OAuth 2.0 Device Flow storing saves privately in Google Drive appDataFolder, built as an arm64-v8a GLES3 + ETC2/ASTC package with a 30 / 60 / 90 Hz frame-rate cap toggle.',
+                    'Branching GoT-style political dilemmas granting lasting realm modifiers, synthesized WAV combat audio, single-threaded WebGL on GitHub Pages, and Android ARM64 Google Drive appDataFolder + JSON sync.',
                 },
               ].map((item) => (
                 <div
@@ -419,11 +427,11 @@ export function ProjectShowcase() {
               {[
                 'Godot 4.8',
                 'GDScript',
+                'WebGL (Single-Thread)',
                 'Android ARM64',
-                'GLES3 / ASTC',
                 'A* Pathfinding',
+                'Procedural WAV SFX',
                 'Google Drive REST',
-                'OAuth 2.0 Device Flow',
               ].map((tech) => (
                 <span
                   key={tech}
@@ -433,9 +441,12 @@ export function ProjectShowcase() {
                 </span>
               ))}
             </div>
-            <span className="font-mono text-xs text-slate-500">
-              Private repo · Headless smoke-tested · Signed APK
-            </span>
+            <a
+              href="/shattered-crown/play/"
+              className="font-mono text-xs text-emerald-400 hover:text-emerald-300"
+            >
+              gudwidfud.github.io/shattered-crown/play/ →
+            </a>
           </div>
         </article>
       </div>
